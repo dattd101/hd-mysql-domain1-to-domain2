@@ -1,0 +1,45 @@
+1. trong vps thì chạy lệnh
+
+sudo mysql -u root -p
+
+// nhập mật khẩu mysql
+
+// kiểm tra bảng đang tồn tại
+SHOW DATABASES;
+
+// chọn bảng cần dùng
+use wp_baohanh;
+
+
+// chạy các lệnh update dưới
+// web hiện tại chạy demo là https://baohanh01.themesx.top
+// sau khi triển khai xong upload qua web khách thì đổi thành https://baohanh.thamhanlong.com
+
+UPDATE wp_options SET option_value = replace(option_value, 'https://baohanh01.themesx.top', 'https://baohanh.thamhanlong.com') WHERE option_name = 'home' OR option_name = 'siteurl';
+
+UPDATE wp_posts SET guid = replace(guid, 'https://baohanh01.themesx.top','https://baohanh.thamhanlong.com');
+
+UPDATE wp_posts SET post_content = replace(post_content, 'https://baohanh01.themesx.top', 'https://baohanh.thamhanlong.com');
+
+UPDATE wp_posts SET post_excerpt = replace(post_excerpt, 'https://baohanh01.themesx.top', 'https://baohanh.thamhanlong.com');
+
+UPDATE wp_postmeta SET meta_value = replace(meta_value, 'https://baohanh01.themesx.top', 'https://baohanh.thamhanlong.com');
+
+
+// kết thúc ấn lệnh dưới chỉ dùng trong vps 
+exit;
+
+2. trong hosting thì vào phpmyadmin 
+tìm tới bảng wp_baohanh rồi chọn sql
+copy từng lệnh dưới vào sql là xong 
+
+UPDATE wp_options SET option_value = replace(option_value, 'https://baohanh01.themesx.top', 'https://baohanh.thamhanlong.com') WHERE option_name = 'home' OR option_name = 'siteurl';
+
+UPDATE wp_posts SET guid = replace(guid, 'https://baohanh01.themesx.top','https://baohanh.thamhanlong.com');
+
+UPDATE wp_posts SET post_content = replace(post_content, 'https://baohanh01.themesx.top', 'https://baohanh.thamhanlong.com');
+
+UPDATE wp_posts SET post_excerpt = replace(post_excerpt, 'https://baohanh01.themesx.top', 'https://baohanh.thamhanlong.com');
+
+UPDATE wp_postmeta SET meta_value = replace(meta_value, 'https://baohanh01.themesx.top', 'https://baohanh.thamhanlong.com');
+
